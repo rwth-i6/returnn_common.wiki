@@ -3,8 +3,9 @@ Welcome to the returnn_common wiki!
 Starting points:
 
 * [RETURNN common homepage](https://github.com/rwth-i6/returnn_common) has an introduction and small usage examples
-* [RETURNN common principles](https://github.com/rwth-i6/returnn_common/wiki/RETURNN-common-principles)
+* [[RETURNN common principles]]
 * [RETURNN common conventions](https://github.com/rwth-i6/returnn_common/blob/main/nn/Conventions.md)
+* [[RETURNN example config]], with `get_network` and a RETURNN-common model
 * [RETURNN migration guide](https://github.com/rwth-i6/returnn_common/blob/main/nn/Migration.md)
 * Docstrings in the code. It is anyway very recommended to use an IDE to be able to use auto-completion, and the IDE would also automatically show you the documentation.
 * [`nn.base` docstring](https://github.com/rwth-i6/returnn_common/blob/main/nn/base.py). `nn.base` defines many important base classes such as `nn.Tensor`, `nn.Module`, and has some high-level explanation of how it works internally
