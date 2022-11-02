@@ -1,3 +1,22 @@
+Standard self-attention:
+
+Let $x$ be of shape $(B, T, D_x)$.
+$B$ is the batch dim, $T$ some spatial (time) dim, $D_x$ the input feature dim.
+Let $Q,K,V$ be of shape $(D_x,D_y)$,
+and $b_q,b_k,b_v$ be of shape $(D_y)$.
+Let $D_y$ be divisible by number of heads $H$.
+$D_y$ is the output feature dim.
+
+We drop any transpose of reshape in the following formulas, and hope they become clear from the context, or from the specified output shape.
+
+$$e = (Q x + b_q) (K x + b_v), \text{ shape } (B,T,T,H)$$
+
+$$w = \operatorname{softmax}(e), \text{ shape } (B,T,T,H)$$
+
+$$y = w x, \text{ shape } (B,T,D_y)$$
+
+---
+
 RETURNN `SelfAttentionLayer` supports `key_shift` where you can pass the output of `RelativePositionalEncodingLayer`.
 This was proposed in [Shawn et al, Self-Attention with Relative Position Representations, 2018](https://arxiv.org/abs/1803.02155)
 and implemented in Tensor2Tensor, and RETURNN follows that implementation more or less.
