@@ -5,3 +5,7 @@ The default is a trainable encoding matrix with clipping limit 16, i.e. the enco
 
 In RETURNN-common, `nn.RelPosSelfAttention` and `nn.relative_positional_encoding` follow
 [Dai et al, Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context, 2019](https://arxiv.org/abs/1901.02860).
+
+T5 method.
+
+AliBI, from [Train short, test long](https://ofir.io/train_short_test_long.pdf).
