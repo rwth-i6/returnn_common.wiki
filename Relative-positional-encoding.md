@@ -27,6 +27,7 @@ and implemented in Tensor2Tensor (see `_relative_attention_inner`),
 and RETURNN follows that implementation more or less.
 The default is a trainable encoding matrix with clipping limit 16,
 i.e. the encoding matrix shape is $(2 \cdot \operatorname{clipping} + 1, D_y/H)$.
+It is shared for all heads in our implementation.
 This is added to the keys, i.e. to $K x + b_k$, using the right entry per each frame in $T$.
 In the implementation, the encoding matrix is then transformed into a tensor $r$ of shape $(T,T,D_y/H)$.
 
