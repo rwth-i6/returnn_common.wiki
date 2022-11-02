@@ -9,7 +9,7 @@ $D_y$ is the output feature dim.
 
 We drop any transpose of reshape in the following formulas, and hope they become clear from the context, or from the specified output shape.
 
-$$e = (Q x + b_q) (K x + b_v), \text{ shape } (B,T,T,H)$$
+$$e = (Q x + b_q) (K x + b_v) = x Q K x + b_v Q x + b_q K x + b_q b_v, \text{ shape } (B,T,T,H)$$
 
 $$w = \operatorname{softmax}(e), \text{ shape } (B,T,T,H)$$
 
