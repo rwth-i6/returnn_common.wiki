@@ -9,11 +9,13 @@ $D_y$ is the output feature dim.
 
 We drop any transpose of reshape in the following formulas, and hope they become clear from the context, or from the specified output shape.
 
-$$e = (Q x + b_q) (K x + b_v) = x Q K x + b_v Q x + b_q K x + b_q b_v, \text{ shape } (B,T,T,H)$$
-
-$$w = \operatorname{softmax}(e), \text{ shape } (B,T,T,H)$$
-
-$$y = w x, \text{ shape } (B,T,D_y)$$
+$$\begin{align}
+e &= (Q x + b_q) (K x + b_k) = x Q K x + b_k Q x + b_q K x + b_q b_k, &\text{ shape } (B,T,T,H)
+\\
+w &= \operatorname{softmax}(e), &\text{ shape } (B,T,T,H)
+\\
+y &= w x, &\text{ shape } (B,T,D_y)
+\end{align}$$
 
 ---
 
@@ -25,18 +27,32 @@ and implemented in Tensor2Tensor (see `_relative_attention_inner`),
 and RETURNN follows that implementation more or less.
 The default is a trainable encoding matrix with clipping limit 16,
 i.e. the encoding matrix shape is $(2 \cdot \operatorname{clipping} + 1, D_y/H)$.
-This is added to the keys, i.e. to $K x + b_v$, using the right entry per each frame in $T$.
-In the implementation, the encoding matrix is then transformed into a tensor $U$ of shape $(T,T,D_y/H)$.
+This is added to the keys, i.e. to $K x + b_k$, using the right entry per each frame in $T$.
+In the implementation, the encoding matrix is then transformed into a tensor $r$ of shape $(T,T,D_y/H)$.
 
 Ignoring the biases:
 
-$$e = (Q x) (K x + U) = x Q K x + U Q x, \text{ shape } (B,T,T,H)$$
+$$\begin{align}
+e = (Q x) (K x + r) = x Q K x + r Q x, &\text{ shape } (B,T,T,H)
+\end{align}$$
 
 ### [Dai et al, Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context, 2019](https://arxiv.org/abs/1901.02860)
 
 In RETURNN-common, `nn.RelPosSelfAttention` and `nn.relative_positional_encoding` follow the paper
 [Dai et al, Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context, 2019](https://arxiv.org/abs/1901.02860)
 and the [original implementation](https://github.com/kimiyoung/transformer-xl/blob/master/tf/model.py#L42).
+
+The derivation starts by looking how the absolute positional encoding $U$ gets into the self-attention, and then it adapts the resulting equation slightly, to end up with:
+
+$$\begin{align}
+e &= (Q x + b_q) (K x + b_k) + (Q x + b_{v'}) (R r + b_u) \\
+&= x Q K x + b_k Q x + b_q K x + b_q b_k + x Q R r + b_u Q x + b_{v'} R r + b_{v'} b_u, \\
+&\doteq x Q K x + (b_k + b_u) Q x + b_q K x + x Q R r + b_{v'} R r, & \text{ shape } (B,T,T,H)
+\end{align}$$
+
+Any shifts ($b_q b_k$, $b_{v'} b_u$) can be removed as it does not matter for softmax.
+
+Actually $b_u$ is obsolete, as you see.
 
 ### T5 method
 
