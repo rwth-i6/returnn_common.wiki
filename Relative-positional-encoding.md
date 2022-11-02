@@ -50,7 +50,7 @@ e &= (Q x + b_q) (K x + b_k) + (Q x + b_{v'}) (R r + b_u) \\
 &\doteq x Q K x + (b_k + b_u) Q x + b_q K x + x Q R r + b_{v'} R r, & \text{ shape } (B,T,T,H)
 \end{align}$$
 
-Any shifts ($b_q b_k$, $b_{v'} b_u$) can be removed as it does not matter for softmax.
+Any shifts ( $b_q b_k$, $b_{v'} b_u$ ) can be removed as it does not matter for softmax.
 
 Actually $b_u$ is obsolete, as you see.
 
