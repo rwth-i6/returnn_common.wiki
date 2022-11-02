@@ -17,6 +17,8 @@ $$y = w x, \text{ shape } (B,T,D_y)$$
 
 ---
 
+### [Shawn et al, Self-Attention with Relative Position Representations, 2018](https://arxiv.org/abs/1803.02155)
+
 RETURNN `SelfAttentionLayer` supports `key_shift` where you can pass the output of `RelativePositionalEncodingLayer`.
 This was proposed in [Shawn et al, Self-Attention with Relative Position Representations, 2018](https://arxiv.org/abs/1803.02155)
 and implemented in Tensor2Tensor (see `_relative_attention_inner`),
@@ -30,12 +32,20 @@ Ignoring the biases:
 
 $$e = (Q x) (K x + U) = x Q K x + U Q x, \text{ shape } (B,T,T,H)$$
 
+### [Dai et al, Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context, 2019](https://arxiv.org/abs/1901.02860)
+
 In RETURNN-common, `nn.RelPosSelfAttention` and `nn.relative_positional_encoding` follow the paper
 [Dai et al, Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context, 2019](https://arxiv.org/abs/1901.02860)
 and the [original implementation](https://github.com/kimiyoung/transformer-xl/blob/master/tf/model.py#L42).
 
+### T5 method
+
 T5 method.
 
+### AliBI
+
 AliBI, from [Train short, test long](https://ofir.io/train_short_test_long.pdf).
+
+### ROPE
 
 ROPE, [RoFormer: Enhanced Transformer with Rotary Position Embedding, 2021](https://arxiv.org/abs/2104.09864).
