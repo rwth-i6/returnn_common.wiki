@@ -60,6 +60,9 @@ $R, b_u, b_{v'}$ correspond to `linear_pos`, `pos_bias_u`, `pos_bias_v` in our c
 
 Note that $(Q x + b_{v'}) (R r + b_u)$ can be computed more efficiently by not representing $r$ as shape $(T,T,D_y/H)$ but instead as shape $(2 \cdot T - 1,D_y/H)$. See the code for details.
 
+Compared to Shawn et al 2018, we have the additional transformation $R$, and the additional biases.
+Also, $r$ is fixed here and not trainable, although you could generalize and also make it trainable.
+
 ### T5 method
 
 T5 method.
