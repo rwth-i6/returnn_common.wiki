@@ -53,6 +53,11 @@ e &= (Q x + b_q) (K x + b_k) + (Q x + b_{v'}) (R r + b_u) \\
 Any shifts ( $b_q b_k$, $b_{v'} b_u$ ) can be removed as it does not matter for softmax.
 
 Actually $b_u$ is obsolete, as you see.
+We currently anyway have it in our implementation, as we follow ESPnet here
+([#132](https://github.com/rwth-i6/returnn_common/issues/132), [ESPnet code](https://github.com/espnet/espnet/blob/4138010fb66ad27a43e8bee48a4932829a0847ae/espnet/nets/pytorch_backend/transformer/attention.py#L209)).
+$R, b_u, b_{v'}$ correspond to `linear_pos`, `pos_bias_u`, `pos_bias_v` in our code.
+
+Note that $(Q x + b_{v'}) (R r + b_u)$ can be computed more efficiently by not representing $r$ as shape $(T,T,D_y/H)$ but instead as shape $(2 \cdot T - 1,D_y/H)$. See the code for details.
 
 ### T5 method
 
